@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.hitster20">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="Hitster"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:allowBackup="true">
+
+        <!-- Spotify LoginActivity -->
+        <activity
+            android:name="com.spotify.sdk.android.auth.LoginActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Jouw MainActivity met launcher én redirect intent-filters -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+
+            <!-- Launcher (start je app) -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Voor Spotify OAuth redirect -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="yourapp"
+                    android:host="callback" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
